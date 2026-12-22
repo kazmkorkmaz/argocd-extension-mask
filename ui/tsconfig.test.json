@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node10",
+    "ignoreDeprecations": "5.0",
+    "types": ["node"],
+    "rootDir": ".",
+    "outDir": ".test"
+  },
+  "include": ["src/detect.ts", "src/mask.ts", "test"]
+}

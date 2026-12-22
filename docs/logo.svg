@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="argocd-extension-mask">
+  <!-- Argo CD palette: orange #EF7B4D, navy #0F2733, synced green #18BE94, blue #0DADEA -->
+  <!-- a ConfigMap -->
+  <rect x="18" y="12" width="92" height="104" rx="14" fill="#0F2733"/>
+  <g stroke-width="7" stroke-linecap="round">
+    <path d="M 34 34 H 50" stroke="#0DADEA"/>
+    <path d="M 62 34 H 92" stroke="#18BE94"/>
+    <path d="M 34 94 H 50" stroke="#0DADEA"/>
+    <path d="M 62 94 H 82" stroke="#18BE94"/>
+  </g>
+  <!-- the masked value -->
+  <rect x="8" y="48" width="112" height="32" rx="10" fill="#EF7B4D"/>
+  <g stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round">
+    <path d="M 28 56 V 72 M 21 60 L 35 68 M 35 60 L 21 68"/>
+    <path d="M 52 56 V 72 M 45 60 L 59 68 M 59 60 L 45 68"/>
+    <path d="M 76 56 V 72 M 69 60 L 83 68 M 83 60 L 69 68"/>
+    <path d="M 100 56 V 72 M 93 60 L 107 68 M 107 60 L 93 68"/>
+  </g>
+</svg>

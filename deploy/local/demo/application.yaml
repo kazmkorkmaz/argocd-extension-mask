@@ -1,0 +1,54 @@
+# ConfigMaps with made-up passwords, from a public chart that renders any object.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: { name: mask-demo, namespace: argocd }
+spec:
+  project: default
+  source:
+    repoURL: https://bedag.github.io/helm-charts/
+    chart: raw
+    targetRevision: 2.0.0
+    helm:
+      valuesObject:
+        resources:
+          - apiVersion: v1
+            kind: ConfigMap
+            metadata: { name: app-config }
+            data:
+              LOG_LEVEL: debug
+              DB_HOST: postgres
+              DB_PASSWORD: demo-hunter2-env
+              DATABASE_URL: postgres://app:demo-hunter2-url@postgres:5432/app
+              SESSION_TOKEN_TTL: 30m
+              application.yaml: |
+                server:
+                  port: 8080
+                spring:
+                  datasource:
+                    username: app
+                    password: demo-hunter2-file
+          - apiVersion: v1
+            kind: ConfigMap
+            metadata: { name: db-config }
+            data:
+              ORACLE_URL: jdbc:oracle:thin:scott/demo-hunter2-ora@//oracle:1521/ORCL
+              ORACLE_DSN: scott/demo-hunter2-dsn@ORCL
+              MSSQL_CONNECTION: Server=mssql,1433;User ID=sa;Password=demo&hunter2'ms;Encrypt=True
+              MSSQL_SA_PASSWORD: demo-hunter2-sa
+              PG_DSN: host=pg port=5432 user=app password=demo-hunter2-pg dbname=app
+              PG_URL: jdbc:postgresql://pg:5432/app?user=app&password=demo-hunter2-jdbc&ssl=true
+              init.sql: |
+                CREATE USER app IDENTIFIED BY "demo-hunter2-sql1";
+                CREATE LOGIN app WITH PASSWORD = 'demo-hunter2-sql2';
+                CREATE ROLE app WITH LOGIN PASSWORD 'demo-hunter2-sql3';
+              check.sh: |
+                sqlplus -s scott/demo-hunter2-sh1@ORCL @check.sql
+                sqlcmd -S mssql -U sa -P demo-hunter2-sh2 -Q "select 1"
+          - apiVersion: v1
+            kind: ConfigMap
+            metadata: { name: plain-config }
+            data: { COLOR: blue, TOKEN_ENABLED: "true" }
+  destination: { server: https://kubernetes.default.svc, namespace: mask-demo }
+  syncPolicy:
+    automated: {}
+    syncOptions: [CreateNamespace=true]

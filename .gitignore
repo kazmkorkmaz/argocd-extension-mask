@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+ui/dist/
+ui/.test/
+*.tar
+
+# Local dev: isolated helm repo cache (hack/common.sh)
+.cache/
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local secrets, never commit
+*.kubeconfig
+kubeconfig*
+.env
+
+# Claude Code local settings
+.claude/

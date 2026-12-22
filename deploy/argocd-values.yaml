@@ -1,0 +1,16 @@
+# Argo CD Helm values (chart argo/argo-cd) to install the masking of ConfigMaps.
+# Merge into your own values.
+server:
+  # The UI bundle, downloaded at startup by argocd-extension-installer.
+  extensions:
+    enabled: true
+    extensionList:
+      - name: extension-mask
+        env:
+          - name: EXTENSION_NAME
+            value: mask
+          - name: EXTENSION_URL
+            value: https://github.com/kazmkorkmaz/argocd-extension-mask/releases/download/v0.1.0/extension-mask.tar
+          - name: EXTENSION_CHECKSUM_URL
+            value: https://github.com/kazmkorkmaz/argocd-extension-mask/releases/download/v0.1.0/checksums.txt
+
